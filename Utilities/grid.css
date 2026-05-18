@@ -1,0 +1,21 @@
+.tsg-container{
+  width:min(1400px, calc(100% - 40px));
+  margin-inline:auto;
+}
+
+.tsg-grid{
+  display:grid;
+  gap:24px;
+}
+
+.tsg-grid-2{
+  grid-template-columns:repeat(2,1fr);
+}
+
+.tsg-grid-3{
+  grid-template-columns:repeat(3,1fr);
+}
+
+.tsg-grid-4{
+  grid-template-columns:repeat(4,1fr);
+}

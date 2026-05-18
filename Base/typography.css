@@ -1,0 +1,31 @@
+h1,h2,h3,h4,h5,h6{
+  font-family:var(--font-title);
+  line-height:1.1;
+  letter-spacing:-0.03em;
+  color:var(--color-dark);
+}
+
+h1{
+  font-size:var(--text-hero);
+  font-weight:700;
+}
+
+h2{
+  font-size:42px;
+  font-weight:700;
+}
+
+h3{
+  font-size:28px;
+  font-weight:600;
+}
+
+p{
+  font-size:var(--text-md);
+  color:var(--color-text-light);
+  line-height:1.7;
+}
+
+.tsg-text-center{
+  text-align:center;
+}

@@ -1,0 +1,141 @@
+.tsg-account-page{
+  padding:60px 0 100px;
+}
+
+.tsg-account-hero{
+  padding:40px;
+  border-radius:var(--radius-xl);
+  background:linear-gradient(135deg,#0F172A,#1E5EFF);
+  color:white;
+  margin-bottom:32px;
+}
+
+.tsg-account-hero h1{
+  color:white;
+  margin-bottom:10px;
+}
+
+.tsg-account-hero p{
+  color:rgba(255,255,255,.75);
+}
+
+.tsg-account-layout{
+  display:grid;
+  grid-template-columns:280px 1fr;
+  gap:32px;
+}
+
+.tsg-account-sidebar,
+.tsg-account-card{
+  background:var(--color-surface);
+  border-radius:var(--radius-xl);
+  box-shadow:var(--shadow-md);
+  border:1px solid var(--color-border);
+}
+
+.tsg-account-sidebar{
+  padding:20px;
+  height:max-content;
+  position:sticky;
+  top:110px;
+}
+
+.tsg-account-link{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:14px 16px;
+  border-radius:var(--radius-md);
+  font-weight:700;
+  color:var(--color-text-light);
+  margin-bottom:8px;
+}
+
+.tsg-account-link.is-active,
+.tsg-account-link:hover{
+  background:rgba(30,94,255,.10);
+  color:var(--color-primary);
+}
+
+.tsg-account-content{
+  display:grid;
+  gap:24px;
+}
+
+.tsg-account-stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.tsg-account-card{
+  padding:28px;
+}
+
+.tsg-account-stat-number{
+  font-size:34px;
+  font-weight:900;
+  color:var(--color-primary);
+  margin-bottom:6px;
+}
+
+.tsg-order-row{
+  display:grid;
+  grid-template-columns:1fr auto auto;
+  gap:20px;
+  align-items:center;
+  padding:18px 0;
+  border-bottom:1px solid var(--color-border);
+}
+
+.tsg-order-row:last-child{
+  border-bottom:none;
+}
+
+.tsg-order-status{
+  padding:8px 12px;
+  border-radius:999px;
+  background:rgba(34,197,94,.12);
+  color:var(--color-success);
+  font-weight:800;
+  font-size:13px;
+}
+
+.tsg-account-profile{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px;
+}
+
+.tsg-profile-box{
+  padding:18px;
+  border-radius:var(--radius-lg);
+  background:rgba(148,163,184,.08);
+}
+
+.tsg-profile-box strong{
+  display:block;
+  margin-bottom:6px;
+}
+
+@media(max-width:1024px){
+  .tsg-account-layout{
+    grid-template-columns:1fr;
+  }
+
+  .tsg-account-sidebar{
+    position:relative;
+    top:auto;
+  }
+
+  .tsg-account-stats{
+    grid-template-columns:1fr;
+  }
+}
+
+@media(max-width:768px){
+  .tsg-order-row,
+  .tsg-account-profile{
+    grid-template-columns:1fr;
+  }
+}

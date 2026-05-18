@@ -1,0 +1,25 @@
+@media(max-width:1024px){
+
+  .tsg-grid-4{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  h1{
+    font-size:42px;
+  }
+
+}
+
+@media(max-width:768px){
+
+  .tsg-grid-4,
+  .tsg-grid-3,
+  .tsg-grid-2{
+    grid-template-columns:1fr;
+  }
+
+  h1{
+    font-size:34px;
+  }
+
+}

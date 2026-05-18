@@ -1,0 +1,177 @@
+.tsg-cart-page{
+  padding:60px 0 100px;
+}
+
+.tsg-cart-layout{
+  display:grid;
+  grid-template-columns:1fr 380px;
+  gap:32px;
+  align-items:start;
+}
+
+.tsg-cart-list,
+.tsg-cart-summary{
+  background:var(--color-surface);
+  border-radius:var(--radius-xl);
+  box-shadow:var(--shadow-md);
+  padding:32px;
+}
+
+.tsg-cart-item{
+  display:grid;
+  grid-template-columns:96px 1fr auto;
+  gap:20px;
+  align-items:center;
+  padding:24px 0;
+  border-bottom:1px solid var(--color-border);
+}
+
+.tsg-cart-item:last-child{
+  border-bottom:none;
+}
+
+.tsg-cart-image{
+  width:96px;
+  height:96px;
+  border-radius:var(--radius-md);
+  background:rgba(148,163,184,.08);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.tsg-cart-image img{
+  max-width:80px;
+}
+
+.tsg-cart-title{
+  font-size:18px;
+  margin-bottom:8px;
+}
+
+.tsg-cart-meta{
+  color:var(--color-text-light);
+  font-size:14px;
+}
+
+.tsg-cart-actions{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin-top:16px;
+}
+
+.tsg-qty{
+  display:flex;
+  align-items:center;
+  height:42px;
+  border-radius:999px;
+  background:rgba(148,163,184,.10);
+  overflow:hidden;
+}
+
+.tsg-qty button{
+  width:42px;
+  height:42px;
+  border:none;
+  background:transparent;
+  color:var(--color-text);
+  cursor:pointer;
+  font-size:18px;
+}
+
+.tsg-qty span{
+  min-width:34px;
+  text-align:center;
+  font-weight:700;
+}
+
+.tsg-remove{
+  border:none;
+  background:transparent;
+  color:var(--color-danger);
+  cursor:pointer;
+  font-weight:700;
+}
+
+.tsg-cart-price{
+  font-size:22px;
+  font-weight:800;
+  color:var(--color-primary);
+}
+
+.tsg-summary-title{
+  margin-bottom:24px;
+}
+
+.tsg-summary-row{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:16px;
+  color:var(--color-text-light);
+}
+
+.tsg-summary-row strong{
+  color:var(--color-text);
+}
+
+.tsg-summary-total{
+  display:flex;
+  justify-content:space-between;
+  padding-top:20px;
+  margin-top:20px;
+  border-top:1px solid var(--color-border);
+  font-size:22px;
+  font-weight:800;
+}
+
+.tsg-coupon{
+  display:flex;
+  gap:10px;
+  margin:28px 0;
+}
+
+.tsg-coupon input{
+  flex:1;
+  height:48px;
+  border:none;
+  border-radius:var(--radius-md);
+  padding:0 16px;
+  background:rgba(148,163,184,.10);
+  color:var(--color-text);
+}
+
+.tsg-coupon button{
+  height:48px;
+  border:none;
+  border-radius:var(--radius-md);
+  padding:0 18px;
+  background:var(--color-dark);
+  color:white;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.tsg-checkout-btn{
+  width:100%;
+}
+
+@media(max-width:1024px){
+  .tsg-cart-layout{
+    grid-template-columns:1fr;
+  }
+}
+
+@media(max-width:768px){
+  .tsg-cart-item{
+    grid-template-columns:1fr;
+  }
+
+  .tsg-cart-price{
+    text-align:left;
+  }
+
+  .tsg-coupon{
+    flex-direction:column;
+  }
+}

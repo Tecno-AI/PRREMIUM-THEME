@@ -1,0 +1,342 @@
+.tsg-checkout-page{
+  padding:52px 0 100px;
+}
+
+.tsg-checkout-steps{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:24px;
+  margin:36px 0 40px;
+}
+
+.tsg-step{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  color:var(--color-text-light);
+}
+
+.tsg-step-number{
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--color-surface);
+  box-shadow:var(--shadow-sm);
+  font-weight:800;
+}
+
+.tsg-step.is-active .tsg-step-number{
+  background:var(--color-primary);
+  color:white;
+}
+
+.tsg-step strong{
+  display:block;
+  color:var(--color-text);
+}
+
+.tsg-checkout-layout{
+  display:grid;
+  grid-template-columns:1fr 420px;
+  gap:32px;
+  align-items:start;
+}
+
+.tsg-checkout-card{
+  background:var(--color-surface);
+  border-radius:var(--radius-xl);
+  box-shadow:var(--shadow-md);
+  padding:32px;
+  margin-bottom:24px;
+  border:1px solid var(--color-border);
+}
+
+.tsg-checkout-card-title{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:26px;
+}
+
+.tsg-checkout-icon{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  background:var(--color-primary);
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.tsg-form-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px;
+}
+
+.tsg-field{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.tsg-field label{
+  font-size:14px;
+  font-weight:700;
+}
+
+.tsg-field input,
+.tsg-field select{
+  height:54px;
+  border:1px solid var(--color-border);
+  border-radius:var(--radius-md);
+  background:rgba(148,163,184,.08);
+  color:var(--color-text);
+  padding:0 16px;
+  font-size:15px;
+}
+
+.tsg-field input:focus,
+.tsg-field select:focus{
+  outline:none;
+  border-color:var(--color-primary);
+  box-shadow:0 0 0 4px rgba(30,94,255,.12);
+}
+
+.tsg-shipping-option,
+.tsg-payment-option{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  padding:18px;
+  border-radius:var(--radius-lg);
+  border:1px solid var(--color-border);
+  background:rgba(148,163,184,.06);
+  margin-top:14px;
+}
+
+.tsg-shipping-option.is-active,
+.tsg-payment-option.is-active{
+  border-color:var(--color-primary);
+  box-shadow:0 0 0 4px rgba(30,94,255,.08);
+}
+
+.tsg-option-price{
+  margin-left:auto;
+  font-weight:800;
+  color:var(--color-success);
+}
+
+.tsg-checkout-summary{
+  background:var(--color-surface);
+  border-radius:var(--radius-xl);
+  box-shadow:var(--shadow-lg);
+  padding:32px;
+  border:1px solid var(--color-border);
+  position:sticky;
+  top:110px;
+}
+
+.tsg-secure-box{
+  padding:18px;
+  border-radius:var(--radius-lg);
+  background:rgba(34,197,94,.10);
+  color:var(--color-success);
+  font-weight:700;
+  margin-bottom:24px;
+}
+
+.tsg-order-item{
+  display:grid;
+  grid-template-columns:64px 1fr auto;
+  gap:14px;
+  align-items:center;
+  padding:18px 0;
+  border-bottom:1px solid var(--color-border);
+}
+
+.tsg-order-item img{
+  width:64px;
+  height:64px;
+  border-radius:var(--radius-md);
+  background:rgba(148,163,184,.10);
+}
+
+.tsg-order-name{
+  font-weight:800;
+}
+
+.tsg-order-meta{
+  font-size:14px;
+  color:var(--color-text-light);
+}
+
+.tsg-coupon-premium{
+  display:flex;
+  gap:10px;
+  margin:24px 0;
+}
+
+.tsg-coupon-premium input{
+  flex:1;
+  height:52px;
+  border:1px solid var(--color-border);
+  border-radius:var(--radius-md);
+  background:rgba(148,163,184,.08);
+  padding:0 16px;
+  color:var(--color-text);
+}
+
+.tsg-coupon-premium button{
+  border:none;
+  border-radius:var(--radius-md);
+  padding:0 22px;
+  background:var(--color-primary);
+  color:white;
+  font-weight:800;
+  cursor:pointer;
+}
+
+.tsg-summary-total{
+  background:rgba(148,163,184,.08);
+  border-radius:var(--radius-lg);
+  padding:18px;
+}
+
+.tsg-confirm-btn{
+  width:100%;
+  margin-top:22px;
+  height:60px;
+  font-size:17px;
+}
+
+.tsg-checkout-benefits{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+  margin-top:32px;
+}
+
+.tsg-benefit-card{
+  background:var(--color-surface);
+  border:1px solid var(--color-border);
+  border-radius:var(--radius-lg);
+  padding:20px;
+  box-shadow:var(--shadow-sm);
+}
+
+.tsg-benefit-card strong{
+  display:block;
+  margin-bottom:6px;
+}
+
+@media(max-width:1024px){
+  .tsg-checkout-layout,
+  .tsg-checkout-steps,
+  .tsg-checkout-benefits{
+    grid-template-columns:1fr;
+  }
+
+  .tsg-checkout-summary{
+    position:relative;
+    top:auto;
+  }
+}
+
+@media(max-width:768px){
+  .tsg-form-grid{
+    grid-template-columns:1fr;
+  }
+
+  .tsg-order-item{
+    grid-template-columns:56px 1fr;
+  }
+
+  .tsg-order-item strong{
+    grid-column:2;
+  }
+}
+
+/* FLOATING INPUTS */
+
+.tsg-checkout-group{
+  position:relative;
+}
+
+.tsg-checkout-input{
+  width:100%;
+  height:64px;
+  padding:24px 18px 8px;
+  border-radius:18px;
+  border:1px solid rgba(148,163,184,.2);
+  background:rgba(255,255,255,.7);
+  font-size:15px;
+  color:var(--color-dark);
+  transition:.3s ease;
+  backdrop-filter:blur(10px);
+}
+
+.tsg-checkout-input:focus{
+  outline:none;
+  border-color:#3B82F6;
+  box-shadow:
+    0 0 0 4px rgba(59,130,246,.15),
+    0 10px 30px rgba(59,130,246,.15);
+  background:#fff;
+}
+
+.tsg-checkout-label{
+  position:absolute;
+  top:20px;
+  left:18px;
+  font-size:14px;
+  color:#64748B;
+  pointer-events:none;
+  transition:.25s ease;
+}
+
+.tsg-checkout-input:focus + .tsg-checkout-label,
+.tsg-checkout-input:not(:placeholder-shown) + .tsg-checkout-label{
+  top:10px;
+  font-size:11px;
+  color:#3B82F6;
+}
+
+.tsg-confirm-btn{
+  position:relative;
+  overflow:hidden;
+}
+
+.tsg-confirm-loader{
+  width:22px;
+  height:22px;
+  border:2px solid rgba(255,255,255,.3);
+  border-top-color:white;
+  border-radius:50%;
+  display:none;
+  animation:tsgSpin .7s linear infinite;
+}
+
+.tsg-confirm-btn.loading .tsg-confirm-text{
+  display:none;
+}
+
+.tsg-confirm-btn.loading .tsg-confirm-loader{
+  display:block;
+}
+
+.tsg-confirm-btn.success{
+  background:#22C55E !important;
+}
+
+@keyframes tsgSpin{
+
+  to{
+    transform:rotate(360deg);
+  }
+
+}

@@ -1,0 +1,13 @@
+.tsg-thumb.is-active{
+  border:2px solid var(--color-primary);
+  box-shadow:0 0 0 4px rgba(30,94,255,.12);
+}
+
+.tsg-main-image img{
+  opacity:1;
+}
+
+.tsg-main-image img.is-changing{
+  opacity:0;
+  transform:scale(.96);
+}

@@ -1,0 +1,59 @@
+body.tsg-dark{
+  --color-bg:#020617;
+  --color-surface:#0F172A;
+  --color-border:#1E293B;
+  --color-text:#F8FAFC;
+  --color-text-light:#94A3B8;
+  --color-dark:#F8FAFC;
+}
+
+body.tsg-dark .tsg-header{
+  background:rgba(15,23,42,.88);
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+body.tsg-dark .tsg-nav a,
+body.tsg-dark .tsg-logo{
+  color:#F8FAFC;
+}
+
+body.tsg-dark .tsg-nav a:hover{
+  color:#60A5FA;
+}
+
+body.tsg-dark .tsg-search{
+  background:linear-gradient(180deg, rgba(30,41,59,.95), rgba(15,23,42,.95));
+  color:#FFFFFF;
+  border:1px solid rgba(255,255,255,.10);
+  box-shadow:0 4px 20px rgba(0,0,0,.35);
+}
+
+body.tsg-dark .tsg-search::placeholder{
+  color:#CBD5E1;
+}
+
+body.tsg-dark .tsg-search:focus{
+  border:1px solid rgba(96,165,250,.55);
+  box-shadow:0 0 0 4px rgba(96,165,250,.14), 0 10px 30px rgba(0,0,0,.35);
+}
+
+body.tsg-dark .tsg-icon-btn{
+  background:linear-gradient(180deg, rgba(30,41,59,.95), rgba(15,23,42,.95));
+  color:#FFFFFF;
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 4px 20px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06);
+}
+
+body.tsg-dark .tsg-icon-btn:hover{
+  transform:translateY(-2px);
+  background:linear-gradient(180deg, rgba(37,99,235,1), rgba(30,64,175,1));
+  box-shadow:0 10px 30px rgba(37,99,235,.35);
+}
+
+body.tsg-dark .tsg-product-card{
+  background:#0F172A;
+}
+
+body.tsg-dark .tsg-product-image{
+  background:#111827;
+}

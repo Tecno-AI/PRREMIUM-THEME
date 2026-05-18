@@ -1,0 +1,121 @@
+.tsg-header{
+  position:sticky;
+  top:0;
+  z-index:999;
+  background:rgba(255,255,255,.85);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(0,0,0,.05);
+}
+
+.tsg-navbar{
+  height:84px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.tsg-logo{
+  font-size:28px;
+  font-weight:800;
+  color:var(--color-dark);
+}
+
+.tsg-nav{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.tsg-nav a{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:42px;
+  padding:0 18px;
+  border-radius:999px;
+  font-weight:600;
+  color:var(--color-text);
+  transition:background .3s ease, color .3s ease, transform .3s ease, box-shadow .3s ease;
+}
+
+.tsg-nav a:hover{
+  background:rgba(30,94,255,.08);
+  color:var(--color-primary);
+  transform:translateY(-2px);
+}
+
+.tsg-header-actions{
+  display:flex;
+  align-items:center;
+  gap:16px;
+}
+
+.tsg-icon-btn{
+  width:48px;
+  height:48px;
+  border:none;
+  border-radius:50%;
+  background:white;
+  box-shadow:var(--shadow-sm);
+  cursor:pointer;
+  transition:var(--transition-fast);
+}
+
+.tsg-icon-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:var(--shadow-md);
+}
+
+body.tsg-dark .tsg-header{
+  background:rgba(15,23,42,.88);
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+body.tsg-dark .tsg-logo{
+  color:#FFFFFF;
+}
+
+body.tsg-dark .tsg-nav a{
+  color:#FFFFFF;
+  background:rgba(255,255,255,.03);
+}
+
+body.tsg-dark .tsg-nav a:hover{
+  background:rgba(96,165,250,.14);
+  color:#60A5FA;
+  box-shadow:0 0 20px rgba(96,165,250,.18);
+}
+
+body.tsg-dark .tsg-icon-btn{
+  background:#111827;
+  color:#F8FAFC;
+}
+
+.tsg-header.is-scrolled{
+  box-shadow:0 12px 40px rgba(15,23,42,.12);
+}
+
+.tsg-header.is-scrolled .tsg-navbar{
+  height:72px;
+}
+
+.tsg-header,
+.tsg-navbar{
+  transition:all .35s ease;
+}
+
+body.tsg-dark .tsg-header.is-scrolled{
+  box-shadow:0 12px 40px rgba(0,0,0,.45);
+}
+
+.tsg-nav a.is-active{
+  background:rgba(30,94,255,.10);
+  color:var(--color-primary);
+}
+
+body.tsg-dark .tsg-nav a.is-active{
+  background:rgba(96,165,250,.16);
+  color:#60A5FA;
+  box-shadow:0 0 24px rgba(96,165,250,.16);
+}

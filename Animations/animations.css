@@ -1,0 +1,53 @@
+.tsg-reveal{
+
+  opacity:0;
+
+  transform:translateY(40px);
+
+  transition:
+    opacity .8s ease,
+    transform .8s ease;
+
+}
+
+.tsg-reveal.active{
+
+  opacity:1;
+
+  transform:translateY(0);
+
+}
+
+.tsg-fade{
+
+  opacity:0;
+
+  transition:opacity 1s ease;
+
+}
+
+.tsg-fade.active{
+
+  opacity:1;
+
+}
+
+.tsg-scale{
+
+  transform:scale(.92);
+
+  opacity:0;
+
+  transition:
+    transform .8s ease,
+    opacity .8s ease;
+
+}
+
+.tsg-scale.active{
+
+  transform:scale(1);
+
+  opacity:1;
+
+}

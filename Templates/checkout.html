@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | TSG Premium Theme</title>
+  <link rel="stylesheet" href="/app.css">
+</head>
+
+<body>
+
+  <header class="tsg-header">
+    <div class="tsg-container">
+      <div class="tsg-navbar">
+
+        <div class="tsg-logo">TSG</div>
+
+        <nav class="tsg-nav">
+          <a href="index.html">Home</a>
+          <a href="category.html">Categorie</a>
+          <a href="product.html">Prodotto</a>
+          <a href="cart.html">Carrello</a>
+          <a href="#" class="is-active">Checkout</a>
+        </nav>
+
+        <button class="tsg-mobile-toggle">☰</button>
+
+        <div class="tsg-header-actions">
+          <button class="tsg-icon-btn tsg-theme-toggle">🌙</button>
+          <button class="tsg-icon-btn">👤</button>
+          <button class="tsg-icon-btn">🛒</button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <main class="tsg-checkout-page">
+
+    <div class="tsg-container">
+
+      <div class="tsg-breadcrumb">
+        <a href="index.html">Home</a> /
+        <a href="cart.html">Carrello</a> /
+        <span>Checkout</span>
+      </div>
+
+      <div class="tsg-checkout-steps">
+
+        <div class="tsg-step is-active">
+          <div class="tsg-step-number">1</div>
+          <div>
+            <strong>Dati</strong>
+            <span>I tuoi dati</span>
+          </div>
+        </div>
+
+        <div class="tsg-step">
+          <div class="tsg-step-number">2</div>
+          <div>
+            <strong>Spedizione</strong>
+            <span>Indirizzo e metodo</span>
+          </div>
+        </div>
+
+        <div class="tsg-step">
+          <div class="tsg-step-number">3</div>
+          <div>
+            <strong>Pagamento</strong>
+            <span>Scegli il metodo</span>
+          </div>
+        </div>
+
+        <div class="tsg-step">
+          <div class="tsg-step-number">4</div>
+          <div>
+            <strong>Riepilogo</strong>
+            <span>Conferma ordine</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="tsg-checkout-layout">
+
+        <section>
+
+          <div class="tsg-checkout-card">
+
+            <h2 class="tsg-checkout-card-title">
+              <span class="tsg-checkout-icon">👤</span>
+              Dati cliente
+            </h2>
+
+            <div class="tsg-form-grid">
+
+              <div class="tsg-checkout-group">
+                <input type="text" class="tsg-checkout-input" placeholder=" ">
+                <label class="tsg-checkout-label">Nome</label>
+              </div>
+
+              <div class="tsg-checkout-group">
+                <input type="text" class="tsg-checkout-input" placeholder=" ">
+                <label class="tsg-checkout-label">Cognome</label>
+              </div>
+
+              <div class="tsg-checkout-group">
+                <input type="email" class="tsg-checkout-input" placeholder=" ">
+                <label class="tsg-checkout-label">Email</label>
+              </div>
+
+              <div class="tsg-checkout-group">
+                <input type="tel" class="tsg-checkout-input" placeholder=" ">
+                <label class="tsg-checkout-label">Telefono</label>
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="tsg-checkout-card">
+
+            <h2 class="tsg-checkout-card-title">
+              <span class="tsg-checkout-icon">🚚</span>
+              Spedizione
+            </h2>
+
+            <div class="tsg-form-grid">
+
+              <div class="tsg-checkout-group">
+                <input type="text" class="tsg-checkout-input" placeholder=" ">
+                <label class="tsg-checkout-label">Indirizzo</label>
+              </div>
+
+              <div class="tsg-field">
+                <label>Provincia</label>
+                <select>
+                  <option>Milano (MI)</option>
+                  <option>Napoli (NA)</option>
+                  <option>Roma (RM)</option>
+                </select>
+              </div>
+
+              <div class="tsg-checkout-group">
+                <input type="text" class="tsg-checkout-input" placeholder=" ">
+                <label class="tsg-checkout-label">Città</label>
+              </div>
+
+              <div class="tsg-checkout-group">
+                <input type="text" class="tsg-checkout-input" placeholder=" ">
+                <label class="tsg-checkout-label">CAP</label>
+              </div>
+
+            </div>
+
+            <label class="tsg-shipping-option is-active">
+              <input type="radio" name="shipping" checked>
+              🚚
+              <div>
+                <strong>Spedizione Standard</strong>
+                <p>Consegna in 24/48 ore lavorative</p>
+              </div>
+              <span class="tsg-option-price">GRATIS</span>
+            </label>
+
+            <label class="tsg-shipping-option">
+              <input type="radio" name="shipping">
+              🚛
+              <div>
+                <strong>Spedizione Express</strong>
+                <p>Consegna in 24 ore lavorative</p>
+              </div>
+              <span class="tsg-option-price">€9,90</span>
+            </label>
+
+          </div>
+
+          <div class="tsg-checkout-card">
+
+            <h2 class="tsg-checkout-card-title">
+              <span class="tsg-checkout-icon">💳</span>
+              Pagamento
+            </h2>
+
+            <label class="tsg-payment-option is-active">
+              <input type="radio" name="payment" checked>
+              💳
+              <div>
+                <strong>Carta di credito / debito</strong>
+                <p>Visa, Mastercard, Maestro</p>
+              </div>
+            </label>
+
+            <label class="tsg-payment-option">
+              <input type="radio" name="payment">
+              🅿️
+              <div>
+                <strong>PayPal</strong>
+                <p>Paga in modo sicuro</p>
+              </div>
+            </label>
+
+            <label class="tsg-payment-option">
+              <input type="radio" name="payment">
+              🏦
+              <div>
+                <strong>Bonifico bancario</strong>
+                <p>Tempi di elaborazione più lunghi</p>
+              </div>
+            </label>
+
+          </div>
+
+        </section>
+
+        <aside class="tsg-checkout-summary">
+
+          <h2 class="tsg-summary-title">
+            Riepilogo ordine
+          </h2>
+
+          <div class="tsg-secure-box">
+            🛡️ Ordine sicuro e protetto
+          </div>
+
+          <div class="tsg-order-item">
+            <img src="https://placehold.co/120x120" alt="">
+            <div>
+              <div class="tsg-order-name">Dell Precision X</div>
+              <div class="tsg-order-meta">Quantità: 1</div>
+            </div>
+            <strong>€2.499</strong>
+          </div>
+
+          <div class="tsg-order-item">
+            <img src="https://placehold.co/120x120" alt="">
+            <div>
+              <div class="tsg-order-name">Networking Switch Pro</div>
+              <div class="tsg-order-meta">Quantità: 2</div>
+            </div>
+            <strong>€1.198</strong>
+          </div>
+
+          <div class="tsg-coupon-premium">
+            <input type="text" placeholder="Codice coupon">
+            <button>Applica</button>
+          </div>
+
+          <div class="tsg-summary-row">
+            <span>Subtotale</span>
+            <strong>€3.697</strong>
+          </div>
+
+          <div class="tsg-summary-row">
+            <span>Spedizione</span>
+            <strong>Gratis</strong>
+          </div>
+
+          <div class="tsg-summary-row">
+            <span>IVA inclusa</span>
+            <strong>Inclusa</strong>
+          </div>
+
+          <div class="tsg-summary-total">
+            <span>Totale da pagare</span>
+            <span>€3.697</span>
+          </div>
+
+          <button class="tsg-btn tsg-btn-primary tsg-confirm-btn">
+
+             <span class="tsg-confirm-text">
+              🔒 Conferma ordine →
+             </span>
+
+             <span class="tsg-confirm-loader"></span>
+
+           </button>
+
+        </aside>
+
+      </div>
+
+      <div class="tsg-checkout-benefits">
+
+        <div class="tsg-benefit-card">
+          <strong>🚚 Spedizione gratuita</strong>
+          <p>Per ordini superiori a €99</p>
+        </div>
+
+        <div class="tsg-benefit-card">
+          <strong>↩️ Reso facile</strong>
+          <p>14 giorni per cambiare idea</p>
+        </div>
+
+        <div class="tsg-benefit-card">
+          <strong>🎧 Supporto dedicato</strong>
+          <p>Assistenza 24/7</p>
+        </div>
+
+        <div class="tsg-benefit-card">
+          <strong>🔒 Pagamento sicuro</strong>
+          <p>Certificato e protetto</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <script src="/app.js"></script>
+
+</body>
+
+</html>
