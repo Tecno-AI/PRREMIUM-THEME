@@ -166,6 +166,32 @@
   .tsg-cart-item{
     grid-template-columns:1fr;
   }
+  .tsg-cart-list,
+.tsg-cart-summary{
+  padding:20px;
+}
+
+.tsg-cart-actions{
+  flex-direction:column;
+  align-items:flex-start;
+}
+
+.tsg-cart-image{
+  width:72px;
+  height:72px;
+}
+
+.tsg-cart-image img{
+  max-width:60px;
+}
+
+.tsg-cart-price{
+  font-size:20px;
+}
+
+.tsg-summary-total{
+  font-size:20px;
+}
 
   .tsg-cart-price{
     text-align:left;

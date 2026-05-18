@@ -1,5 +1,342 @@
 document.addEventListener('DOMContentLoaded', () => {
 
+  /* ========================================
+   CART STATE
+======================================== */
+
+let cart = JSON.parse(localStorage.getItem('tsg-cart')) || [];
+
+const loadCart = () => {
+  cart = JSON.parse(localStorage.getItem('tsg-cart')) || [];
+};
+
+const normalizeCart = () => {
+
+  const cleanCart = [];
+
+  cart.forEach(item => {
+
+    if(
+      !item.id ||
+      !item.name ||
+      !item.price ||
+      !item.quantity
+    ){
+      return;
+    }
+
+    const existingItem = cleanCart.find(
+      product => product.id === item.id
+    );
+
+    if(existingItem){
+      existingItem.quantity += Number(item.quantity);
+    }else{
+      cleanCart.push({
+        ...item,
+        price: Number(item.price),
+        quantity: Number(item.quantity)
+      });
+    }
+
+  });
+
+  cart = cleanCart;
+
+};
+
+cart = cart.filter(item =>
+  item.id &&
+  item.name &&
+  item.price &&
+  item.quantity > 0
+);
+
+const saveCart = () => {
+
+  normalizeCart();
+
+  localStorage.setItem(
+    'tsg-cart',
+    JSON.stringify(cart)
+  );
+
+};
+
+saveCart();
+
+const addToCart = product => {
+
+  loadCart();
+  normalizeCart();
+
+  const existingProduct = cart.find(
+    item => item.id === product.id
+  );
+
+  if(existingProduct){
+    existingProduct.quantity = Number(existingProduct.quantity) + 1;
+  }else{
+    cart.push({
+      ...product,
+      quantity: 1
+    });
+  }
+
+  saveCart();
+  renderMiniCart();
+  renderCartPage();
+  updateCartTotals();
+  updateCartCount();
+  renderCheckoutItems();
+
+};
+
+function updateCartTotals() {
+  const cart = JSON.parse(localStorage.getItem("tsg-cart")) || [];
+
+  const subtotal = cart.reduce((sum, item) => {
+    return sum + item.price * item.quantity;
+  }, 0);
+
+  const total = subtotal;
+
+  const subtotalEl = document.getElementById("cart-subtotal");
+  const totalEl = document.getElementById("cart-total");
+
+  if (subtotalEl) {
+    subtotalEl.textContent = `€${subtotal.toFixed(2)}`;
+  }
+
+  if (totalEl) {
+    totalEl.textContent = `€${total.toFixed(2)}`;
+  }
+}
+
+function updateCartCount() {
+
+  const countElements = document.querySelectorAll(
+    '.tsg-cart-count'
+  );
+
+  const totalItems = cart.reduce((sum, item) => {
+    return sum + item.quantity;
+  }, 0);
+
+  countElements.forEach(element => {
+    element.textContent = totalItems;
+  });
+
+}
+
+const renderMiniCart = () => {
+
+  const minicartBody = document.querySelector(
+    '.tsg-minicart-body'
+  );
+
+  const minicartTotal = document.querySelector(
+    '.tsg-minicart-total span:last-child'
+  );
+
+  if(!minicartBody || !minicartTotal){
+    return;
+  }
+
+  minicartBody.innerHTML = '';
+
+  if(cart.length === 0){
+
+    minicartBody.innerHTML = `
+      <p class="tsg-minicart-empty">
+        Il carrello è vuoto.
+      </p>
+    `;
+
+    minicartTotal.textContent = '€0';
+
+    return;
+  }
+
+  let total = 0;
+
+  cart.forEach(item => {
+
+    total += item.price * item.quantity;
+
+    minicartBody.innerHTML += `
+      <div class="tsg-minicart-item">
+
+        <img src="${item.image}" alt="">
+
+        <div>
+          <div class="tsg-minicart-title">
+            ${item.name}
+          </div>
+
+          <div class="tsg-minicart-meta">
+            Quantità: ${item.quantity}
+          </div>
+        </div>
+
+        <div>
+          <div class="tsg-minicart-price">
+            €${item.price * item.quantity}
+          </div>
+
+          <button
+            class="tsg-minicart-remove"
+            data-id="${item.id}"
+          >
+            ×
+          </button>
+        </div>
+
+      </div>
+    `;
+
+  });
+
+  minicartTotal.textContent = `€${total}`;
+
+};
+
+const renderCartPage = () => {
+
+  const cartList = document.querySelector(
+    '.tsg-cart-list'
+  );
+
+  if(!cartList){
+    return;
+  }
+
+  cartList.innerHTML = '';
+
+  if(cart.length === 0){
+
+    cartList.innerHTML = `
+      <div class="tsg-cart-empty">
+        <h2>Il carrello è vuoto</h2>
+        <p>Aggiungi un prodotto per continuare.</p>
+      </div>
+    `;
+
+    return;
+  }
+
+  cart.forEach(item => {
+
+    cartList.innerHTML += `
+      <article class="tsg-cart-item">
+
+        <div class="tsg-cart-image">
+          <img src="${item.image}" alt="">
+        </div>
+
+        <div>
+          <h3 class="tsg-cart-title">
+            ${item.name}
+          </h3>
+
+          <div class="tsg-cart-meta">
+            SKU: ${item.id}
+          </div>
+
+          <div class="tsg-cart-actions">
+            <div class="tsg-qty">
+              <button class="tsg-cart-minus" data-id="${item.id}">-</button>
+              <span>${item.quantity}</span>
+              <button class="tsg-cart-plus" data-id="${item.id}">+</button>
+            </div>
+
+            <button class="tsg-remove" data-id="${item.id}">
+              Rimuovi
+            </button>
+          </div>
+        </div>
+
+        <div class="tsg-cart-price">
+          €${item.price * item.quantity}
+        </div>
+
+      </article>
+    `;
+
+  });
+
+};
+
+const renderCheckoutItems = () => {
+
+  const checkoutItems = document.querySelector(
+    '.tsg-checkout-items'
+  );
+
+  if(!checkoutItems){
+    return;
+  }
+
+  checkoutItems.innerHTML = '';
+
+  if(cart.length === 0){
+
+    checkoutItems.innerHTML = `
+      <div class="tsg-cart-empty">
+        <h2>Carrello vuoto</h2>
+        <p>Torna al carrello per aggiungere prodotti.</p>
+      </div>
+    `;
+
+    return;
+  }
+
+  cart.forEach(item => {
+
+    checkoutItems.innerHTML += `
+      <div class="tsg-order-item">
+        <img src="${item.image}" alt="">
+
+        <div>
+          <div class="tsg-order-name">
+            ${item.name}
+          </div>
+
+          <div class="tsg-order-meta">
+            Quantità: ${item.quantity}
+          </div>
+        </div>
+
+        <strong>
+          €${item.price * item.quantity}
+        </strong>
+      </div>
+    `;
+
+    const subtotal = cart.reduce((sum, item) => {
+  return sum + item.price * item.quantity;
+}, 0);
+
+const checkoutSubtotal = document.getElementById(
+  'checkout-subtotal'
+);
+
+const checkoutTotal = document.getElementById(
+  'checkout-total'
+);
+
+if(checkoutSubtotal){
+  checkoutSubtotal.textContent = `€${subtotal.toFixed(2)}`;
+}
+
+if(checkoutTotal){
+  checkoutTotal.textContent = `€${subtotal.toFixed(2)}`;
+}
+
+  });
+
+};
+
   const revealElements = document.querySelectorAll(
     '.tsg-reveal, .tsg-fade, .tsg-scale'
   );
@@ -28,6 +365,9 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', revealOnScroll);
 
 
+/* ========================================
+   MOBILE MENU
+======================================== */
 
   const mobileToggle = document.querySelector(
     '.tsg-mobile-toggle'
@@ -91,13 +431,47 @@ document.addEventListener('DOMContentLoaded', () => {
 
   }
 
-const themeToggle = document.querySelector('.tsg-theme-toggle');
+/* ========================================
+   DARK MODE
+======================================== */
+
+const themeToggle = document.querySelector(
+  '.tsg-theme-toggle'
+);
+
+const savedTheme = localStorage.getItem(
+  'tsg-theme'
+);
+
+if(savedTheme === 'dark'){
+
+  document.body.classList.add('tsg-dark');
+
+}
 
 if(themeToggle){
 
   themeToggle.addEventListener('click', () => {
 
     document.body.classList.toggle('tsg-dark');
+
+    if(
+      document.body.classList.contains('tsg-dark')
+    ){
+
+      localStorage.setItem(
+        'tsg-theme',
+        'dark'
+      );
+
+    }else{
+
+      localStorage.setItem(
+        'tsg-theme',
+        'light'
+      );
+
+    }
 
   });
 
@@ -170,6 +544,10 @@ if(confirmBtn){
 
 }
 
+/* ========================================
+   SEARCH OVERLAY
+======================================== */
+
 const searchWrap = document.querySelector('.tsg-search-wrap');
 const searchOverlay = document.querySelector('.tsg-search-overlay');
 const searchClose = document.querySelector('.tsg-search-close');
@@ -198,6 +576,10 @@ if(searchWrap && searchOverlay && searchClose){
   });
 
 }
+
+/* ========================================
+   TOAST SYSTEM
+======================================== */
 
 const createToast = (
   type,
@@ -273,10 +655,47 @@ addCartButtons.forEach(button => {
 
   button.addEventListener('click', () => {
 
-    createToast(
+        if(
+      !button.dataset.id ||
+      !button.dataset.name ||
+      !button.dataset.price
+    ){
+      return;
+    }
+
+    const productId = button.getAttribute('data-id');
+const productName = button.getAttribute('data-name');
+const productPrice = button.getAttribute('data-price');
+const productImage = button.getAttribute('data-image');
+
+if(
+  !productId ||
+  !productName ||
+  !productPrice
+){
+  createToast(
+    'error',
+    'Prodotto non configurato',
+    'Questo bottone non ha ancora i dati prodotto.'
+  );
+
+  return;
+}
+
+const product = {
+  id: productId,
+  name: productName,
+  price: Number(productPrice),
+  image: productImage || 'https://placehold.co/120x120',
+  quantity: 1
+};
+
+    addToCart(product);
+
+   createToast(
       'success',
       'Prodotto aggiunto',
-      'Il prodotto è stato aggiunto al carrello.'
+      `${product.name} è stato aggiunto al carrello.`
     );
 
   });
@@ -336,7 +755,9 @@ wishlistRemoveButtons.forEach(button => {
 
 });
 
-/* MINICART */
+/* ========================================
+   MINICART
+======================================== */
 
 const cartToggle = document.querySelector(
   '.tsg-cart-toggle'
@@ -405,37 +826,9 @@ if(minicartOverlay){
 
 }
 
-const minicartRemoveButtons = document.querySelectorAll(
-  '.tsg-minicart-remove'
-);
-
-minicartRemoveButtons.forEach(button => {
-
-  button.addEventListener('click', () => {
-
-    const item = button.closest(
-      '.tsg-minicart-item'
-    );
-
-    item.style.opacity = '0';
-
-    item.style.transform = 'translateX(40px)';
-
-    setTimeout(() => {
-
-      item.remove();
-
-      createToast(
-        'warning',
-        'Prodotto rimosso',
-        'Il prodotto è stato rimosso dal carrello.'
-      );
-
-    }, 250);
-
-  });
-
-});
+/* ========================================
+   PRODUCT GALLERY
+======================================== */
 
 const productThumbs = document.querySelectorAll('.tsg-thumb');
 const mainProductImage = document.querySelector('.tsg-main-product-image');
@@ -470,6 +863,10 @@ if(productThumbs.length && mainProductImage){
 
 }
 
+/* ========================================
+   PRODUCT TABS
+======================================== */
+
 const productTabs = document.querySelectorAll(
   '.tsg-tab'
 );
@@ -501,6 +898,10 @@ productTabs.forEach(tab => {
   });
 
 });
+
+/* ========================================
+   CATEGORY VIEW
+======================================== */
 
 const viewButtons = document.querySelectorAll(
   '.tsg-view-btn'
@@ -538,8 +939,16 @@ viewButtons.forEach((button, index) => {
 
 });
 
+/* ========================================
+   CATEGORY FILTERS
+======================================== */
+
 const filterResetButton = document.querySelector(
   '.tsg-filter-reset'
+);
+
+const filterOptions = document.querySelectorAll(
+  '.tsg-filter-option'
 );
 
 if(filterResetButton){
@@ -559,6 +968,10 @@ if(filterResetButton){
   });
 
 }
+
+/* ========================================
+   LIVE SEARCH
+======================================== */
 
 const searchTags = document.querySelectorAll('.tsg-search-tag');
 const searchResults = document.querySelectorAll('.tsg-search-result');
@@ -598,5 +1011,97 @@ if(searchLiveInput){
   });
 
 }
+
+document.addEventListener('click', event => {
+
+  if(event.target.classList.contains('tsg-minicart-remove')){
+
+    const productId = event.target.dataset.id;
+
+    cart = cart.filter(item => item.id !== productId);
+
+    saveCart();
+    renderMiniCart();
+    renderCartPage();
+    updateCartTotals();
+    updateCartCount();
+    renderCheckoutItems();
+
+    createToast(
+      'warning',
+      'Prodotto rimosso',
+      'Il prodotto è stato rimosso dal carrello.'
+    );
+
+  }
+
+});
+
+document.addEventListener('click', event => {
+
+  const productId = event.target.dataset.id;
+
+  if(event.target.classList.contains('tsg-cart-plus')){
+
+    const product = cart.find(item => item.id === productId);
+
+    if(product){
+      product.quantity++;
+    }
+
+    saveCart();
+    renderMiniCart();
+    renderCartPage();
+    updateCartTotals();
+    updateCartCount();
+    renderCheckoutItems();
+
+  }
+
+  if(event.target.classList.contains('tsg-cart-minus')){
+
+    const product = cart.find(item => item.id === productId);
+
+    if(product && product.quantity > 1){
+      product.quantity--;
+    }else{
+      cart = cart.filter(item => item.id !== productId);
+    }
+
+    saveCart();
+    renderMiniCart();
+    renderCartPage();
+    updateCartTotals();
+    updateCartCount();
+    renderCheckoutItems();
+
+  }
+
+  if(event.target.classList.contains('tsg-remove')){
+
+    cart = cart.filter(item => item.id !== productId);
+
+    saveCart();
+    renderMiniCart();
+    renderCartPage();
+    updateCartTotals();
+    updateCartCount();
+    renderCheckoutItems();
+
+    createToast(
+      'warning',
+      'Prodotto rimosso',
+      'Il prodotto è stato rimosso dal carrello.'
+    );
+
+  }
+
+});
+
+renderMiniCart();
+renderCartPage();
+updateCartTotals();
+updateCartCount();
+renderCheckoutItems();
 
 });

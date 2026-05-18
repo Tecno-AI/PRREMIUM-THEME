@@ -19,7 +19,7 @@
         <nav class="tsg-nav">
           <a href="index.html">Home</a>
           <a href="category.html">Categorie</a>
-          <a href="product.html">Prodotto</a>
+          <a href="product-page.html">Prodotto</a>
           <a href="#" class="is-active">Carrello</a>
         </nav>
 
@@ -28,12 +28,41 @@
         <div class="tsg-header-actions">
           <button class="tsg-icon-btn tsg-theme-toggle">🌙</button>
           <button class="tsg-icon-btn">👤</button>
-          <button class="tsg-icon-btn">🛒</button>
+          <button class="tsg-icon-btn tsg-cart-toggle">
+            🛒
+           <span class="tsg-cart-count">0</span>
+          </button>
         </div>
 
       </div>
     </div>
   </header>
+
+  <div class="tsg-mobile-overlay"></div>
+
+<div class="tsg-mobile-menu">
+
+  <div class="tsg-mobile-menu-header">
+
+    <strong>Menu</strong>
+
+    <button class="tsg-mobile-close">
+      ×
+    </button>
+
+  </div>
+
+  <div class="tsg-mobile-menu-content">
+
+    <a href="#">Home</a>
+    <a href="#">Categorie</a>
+    <a href="#">Brand</a>
+    <a href="#">Offerte</a>
+    <a href="#">Contatti</a>
+
+  </div>
+
+</div>
 
   <main class="tsg-cart-page">
 
@@ -53,74 +82,6 @@
 
         <section class="tsg-cart-list">
 
-          <article class="tsg-cart-item">
-
-            <div class="tsg-cart-image">
-              <img src="https://placehold.co/200x200" alt="">
-            </div>
-
-            <div>
-              <h3 class="tsg-cart-title">
-                Dell Precision X
-              </h3>
-
-              <div class="tsg-cart-meta">
-                Workstation professionale • SKU: TSG-001
-              </div>
-
-              <div class="tsg-cart-actions">
-                <div class="tsg-qty">
-                  <button>-</button>
-                  <span>1</span>
-                  <button>+</button>
-                </div>
-
-                <button class="tsg-remove">
-                  Rimuovi
-                </button>
-              </div>
-            </div>
-
-            <div class="tsg-cart-price">
-              €2.499
-            </div>
-
-          </article>
-
-          <article class="tsg-cart-item">
-
-            <div class="tsg-cart-image">
-              <img src="https://placehold.co/200x200" alt="">
-            </div>
-
-            <div>
-              <h3 class="tsg-cart-title">
-                Networking Switch Pro
-              </h3>
-
-              <div class="tsg-cart-meta">
-                Switch enterprise • SKU: TSG-002
-              </div>
-
-              <div class="tsg-cart-actions">
-                <div class="tsg-qty">
-                  <button>-</button>
-                  <span>2</span>
-                  <button>+</button>
-                </div>
-
-                <button class="tsg-remove">
-                  Rimuovi
-                </button>
-              </div>
-            </div>
-
-            <div class="tsg-cart-price">
-              €1.198
-            </div>
-
-          </article>
-
         </section>
 
         <aside class="tsg-cart-summary">
@@ -131,7 +92,7 @@
 
           <div class="tsg-summary-row">
             <span>Subtotale</span>
-            <strong>€3.697</strong>
+            <strong id="cart-subtotal">€0.00</strong>
           </div>
 
           <div class="tsg-summary-row">
@@ -146,7 +107,7 @@
 
           <div class="tsg-summary-total">
             <span>Totale</span>
-            <span>€3.697</span>
+             <span id="cart-total">€0.00</span>
           </div>
 
           <div class="tsg-coupon">
@@ -165,6 +126,185 @@
     </div>
 
   </main>
+
+  <footer class="tsg-footer tsg-fade">
+
+  <div class="tsg-container">
+
+    <div class="tsg-footer-top">
+
+      <div>
+
+        <div class="tsg-footer-logo">
+          TSG
+        </div>
+
+        <p class="tsg-footer-text">
+          Soluzioni IT professionali, hardware enterprise e infrastrutture tecnologiche per aziende moderne.
+        </p>
+
+        <div class="tsg-footer-socials">
+          <a href="#" class="tsg-footer-social">F</a>
+          <a href="#" class="tsg-footer-social">I</a>
+          <a href="#" class="tsg-footer-social">L</a>
+        </div>
+
+      </div>
+
+      <div>
+        <h3 class="tsg-footer-title">Azienda</h3>
+        <div class="tsg-footer-links">
+          <a href="#">Chi siamo</a>
+          <a href="#">Contatti</a>
+          <a href="#">Lavora con noi</a>
+          <a href="#">Supporto</a>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="tsg-footer-title">Servizi</h3>
+        <div class="tsg-footer-links">
+          <a href="#">Networking</a>
+          <a href="#">Server</a>
+          <a href="#">Workstation</a>
+          <a href="#">Cloud</a>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="tsg-footer-title">Newsletter</h3>
+        <p class="tsg-footer-text">Ricevi aggiornamenti e offerte esclusive.</p>
+
+        <form class="tsg-newsletter">
+          <input type="email" placeholder="La tua email">
+          <button>Iscriviti</button>
+        </form>
+      </div>
+
+    </div>
+
+    <div class="tsg-footer-bottom">
+      <div class="tsg-footer-copy">© 2026 TSG Premium Theme</div>
+      <div class="tsg-footer-copy">Privacy Policy • Cookie Policy</div>
+    </div>
+
+  </div>
+
+</footer>
+
+<div class="tsg-search-overlay">
+
+  <div class="tsg-search-panel">
+
+    <div class="tsg-search-panel-head">
+
+      <input
+        type="text"
+        class="tsg-search-live-input"
+        placeholder="Cerca prodotti, brand, categorie..."
+      >
+
+      <button class="tsg-search-close">
+        ×
+      </button>
+
+    </div>
+
+    <div class="tsg-search-section-title">
+      Ricerche frequenti
+    </div>
+
+    <div class="tsg-search-tags">
+
+      <button class="tsg-search-tag">Workstation</button>
+      <button class="tsg-search-tag">Notebook</button>
+      <button class="tsg-search-tag">Networking</button>
+      <button class="tsg-search-tag">Server</button>
+
+    </div>
+
+    <div class="tsg-search-section-title">
+      Prodotti suggeriti
+    </div>
+
+    <div class="tsg-search-results">
+
+      <a href="product-page.html" class="tsg-search-result">
+        <img src="https://placehold.co/120x120" alt="">
+
+        <div>
+          <strong>Dell Precision X</strong>
+          <span>Workstation professionale</span>
+        </div>
+
+        <div class="tsg-search-price">€2.499</div>
+      </a>
+
+    </div>
+
+    <div class="tsg-search-empty">
+      Nessun risultato trovato.
+    </div>
+
+  </div>
+
+</div>
+
+<div class="tsg-minicart-overlay"></div>
+
+<aside class="tsg-minicart">
+
+  <div class="tsg-minicart-header">
+    <h3>Il tuo carrello</h3>
+
+    <button class="tsg-minicart-close">
+      ×
+    </button>
+  </div>
+
+  <div class="tsg-minicart-body">
+
+    <div class="tsg-minicart-item">
+
+      <img src="https://placehold.co/120x120" alt="">
+
+      <div>
+        <div class="tsg-minicart-title">Dell Precision X</div>
+        <div class="tsg-minicart-meta">Quantità: 1</div>
+      </div>
+
+      <div>
+        <div class="tsg-minicart-price">€2.499</div>
+
+        <button class="tsg-minicart-remove">
+          ×
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="tsg-minicart-footer">
+
+    <div class="tsg-minicart-total">
+      <span>Totale</span>
+      <span>€2.499</span>
+    </div>
+
+    <div class="tsg-minicart-actions">
+      <a href="cart.html" class="tsg-btn tsg-btn-secondary">
+        Vai al carrello
+      </a>
+
+      <a href="checkout.html" class="tsg-btn tsg-btn-primary">
+        Checkout rapido
+      </a>
+    </div>
+
+  </div>
+
+</aside>
 
   <script src="/app.js"></script>
 

@@ -259,6 +259,45 @@
   .tsg-order-item strong{
     grid-column:2;
   }
+  .tsg-checkout-card,
+.tsg-checkout-summary{
+  padding:20px;
+}
+
+.tsg-checkout-steps{
+  gap:14px;
+}
+
+.tsg-step{
+  padding:12px;
+  border-radius:var(--radius-lg);
+  background:var(--color-surface);
+  box-shadow:var(--shadow-sm);
+}
+
+.tsg-step-number{
+  width:38px;
+  height:38px;
+  font-size:14px;
+}
+
+.tsg-shipping-option,
+.tsg-payment-option{
+  align-items:flex-start;
+}
+
+.tsg-coupon-premium{
+  flex-direction:column;
+}
+
+.tsg-confirm-btn{
+  height:56px;
+  font-size:16px;
+}
+
+.tsg-checkout-benefits{
+  gap:14px;
+}
 }
 
 /* FLOATING INPUTS */
