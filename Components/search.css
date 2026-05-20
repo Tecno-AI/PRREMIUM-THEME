@@ -35,3 +35,16 @@
     display:none;
   }
 }
+
+body.tsg-dark .tsg-search{
+  background:#111827;
+  color:#F8FAFC;
+}
+
+body.tsg-dark .tsg-search:focus{
+  background:#020617;
+}
+
+body.tsg-dark .tsg-search-icon{
+  color:#94A3B8;
+}

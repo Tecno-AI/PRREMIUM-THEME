@@ -5,7 +5,7 @@
 .tsg-wishlist-hero{
   padding:44px;
   border-radius:var(--radius-xl);
-  background:linear-gradient(135deg,#831843,#1E5EFF);
+  background:linear-gradient(135deg,#0B1120,#2563EB);
   color:white;
   margin-bottom:36px;
 }
@@ -78,4 +78,30 @@
   .tsg-wishlist-actions{
     flex-direction:column;
   }
+  .tsg-wishlist-hero{
+  padding:30px 22px;
+}
+
+.tsg-wishlist-empty{
+  padding:40px 24px;
+}
+
+.tsg-wishlist-remove{
+  width:38px;
+  height:38px;
+  top:12px;
+  right:12px;
+}
+
+.tsg-wishlist-actions{
+  gap:10px;
+}
+
+.tsg-wishlist-actions .tsg-btn{
+  width:100%;
+}
+
+.tsg-wishlist-toolbar{
+  margin-bottom:22px;
+}
 }

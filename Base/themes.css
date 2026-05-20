@@ -1,10 +1,10 @@
 body.tsg-dark{
-  --color-bg:#020617;
-  --color-surface:#0F172A;
-  --color-border:#1E293B;
-  --color-text:#F8FAFC;
-  --color-text-light:#94A3B8;
-  --color-dark:#F8FAFC;
+ --color-bg:#020817;
+ --color-surface:#0B1220;
+ --color-border:#1E293B;
+ --color-text:#F8FAFC;
+ --color-text-light:#94A3B8;
+ --color-dark:#F8FAFC;
 }
 
 body.tsg-dark .tsg-header{

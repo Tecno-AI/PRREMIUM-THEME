@@ -23,3 +23,24 @@
   }
 
 }
+
+@media(max-width:768px){
+
+  .tsg-container{
+    padding-left:20px;
+    padding-right:20px;
+  }
+
+  .tsg-section-title{
+    font-size:30px;
+  }
+
+  .tsg-btn{
+    min-height:48px;
+  }
+
+  img{
+    max-width:100%;
+  }
+
+}

@@ -5,7 +5,7 @@
 .tsg-account-hero{
   padding:40px;
   border-radius:var(--radius-xl);
-  background:linear-gradient(135deg,#0F172A,#1E5EFF);
+  background:linear-gradient(135deg,#0B1120,#2563EB);
   color:white;
   margin-bottom:32px;
 }
@@ -138,4 +138,36 @@
   .tsg-account-profile{
     grid-template-columns:1fr;
   }
+  .tsg-account-hero{
+  padding:28px 22px;
+}
+
+.tsg-account-card{
+  padding:22px;
+}
+
+.tsg-account-sidebar{
+  padding:16px;
+}
+
+.tsg-account-link{
+  padding:12px 14px;
+  font-size:14px;
+}
+
+.tsg-account-stat-number{
+  font-size:28px;
+}
+
+.tsg-order-row{
+  gap:12px;
+}
+
+.tsg-order-status{
+  width:max-content;
+}
+
+.tsg-profile-box{
+  padding:16px;
+}
 }

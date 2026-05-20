@@ -119,3 +119,50 @@
 .tsg-minicart-actions .tsg-btn{
   width:100%;
 }
+
+@media(max-width:480px){
+
+  .tsg-minicart{
+    width:100%;
+  }
+
+  .tsg-minicart-header{
+    height:72px;
+    padding:0 20px;
+  }
+
+  .tsg-minicart-body{
+    padding:18px;
+  }
+
+  .tsg-minicart-item{
+    grid-template-columns:58px 1fr auto;
+    gap:12px;
+  }
+
+  .tsg-minicart-item img{
+    width:58px;
+    height:58px;
+  }
+
+  .tsg-minicart-title{
+    font-size:14px;
+  }
+
+  .tsg-minicart-meta{
+    font-size:13px;
+  }
+
+  .tsg-minicart-price{
+    font-size:14px;
+  }
+
+  .tsg-minicart-footer{
+    padding:20px;
+  }
+
+  .tsg-minicart-total{
+    font-size:20px;
+  }
+
+}

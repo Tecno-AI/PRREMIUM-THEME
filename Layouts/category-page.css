@@ -18,7 +18,7 @@
 .tsg-category-hero{
   padding:56px;
   border-radius:var(--radius-xl);
-  background:linear-gradient(135deg,#0F172A,#1E5EFF);
+  background:linear-gradient(135deg,#0B1120,#2563EB);
   color:white;
   margin-bottom:48px;
   overflow:hidden;
@@ -174,7 +174,7 @@
 .tsg-category-promo{
   padding:28px;
   border-radius:var(--radius-xl);
-  background:linear-gradient(135deg,#0F172A,#1E5EFF);
+  background:linear-gradient(135deg,#0B1120,#2563EB);
   color:white;
   margin-bottom:28px;
 }
@@ -237,6 +237,49 @@ body.tsg-dark .tsg-view-btn{
   .tsg-product-card.is-list{
     grid-template-columns:1fr;
   }
+  .tsg-category-chips{
+  overflow-x:auto;
+  flex-wrap:nowrap;
+  padding-bottom:6px;
+  scrollbar-width:none;
+}
+
+.tsg-category-chips::-webkit-scrollbar{
+  display:none;
+}
+
+.tsg-category-chip{
+  flex-shrink:0;
+}
+
+.tsg-category-promo{
+  padding:22px;
+}
+
+.tsg-filters{
+  padding:20px;
+}
+
+.tsg-category-toolbar{
+  gap:18px;
+}
+
+.tsg-view-toggle{
+  width:100%;
+}
+
+.tsg-view-btn{
+  flex:1;
+  border-radius:var(--radius-md);
+}
+
+.tsg-sort{
+  width:100%;
+}
+
+.tsg-pagination{
+  flex-wrap:wrap;
+}
 }
 
 .tsg-filter-option{

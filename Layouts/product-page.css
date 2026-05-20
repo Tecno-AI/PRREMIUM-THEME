@@ -203,6 +203,48 @@
     grid-template-columns:1fr;
   }
 
+  .tsg-product-info{
+  padding:24px;
+}
+
+.tsg-product-page-price{
+  font-size:34px;
+}
+
+.tsg-product-short-desc{
+  font-size:15px;
+}
+
+.tsg-main-image img{
+  max-width:100%;
+}
+
+.tsg-thumb{
+  width:72px;
+  height:72px;
+  flex-shrink:0;
+}
+
+.tsg-product-qty{
+  height:54px;
+}
+
+.tsg-product-qty button{
+  height:54px;
+}
+
+.tsg-product-add{
+  height:54px;
+}
+
+.tsg-tab-panel{
+  padding:24px;
+}
+
+.tsg-review{
+  padding:16px;
+}
+
   .tsg-product-thumbs{
     flex-direction:row;
     overflow-x:auto;

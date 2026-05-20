@@ -11,3 +11,28 @@
   opacity:0;
   transform:scale(.96);
 }
+
+@media(max-width:768px){
+
+  .tsg-product-thumbs{
+    padding-bottom:6px;
+    scrollbar-width:none;
+  }
+
+  .tsg-product-thumbs::-webkit-scrollbar{
+    display:none;
+  }
+
+  .tsg-thumb{
+    transition:.25s ease;
+  }
+
+  .tsg-thumb:active{
+    transform:scale(.96);
+  }
+
+  .tsg-main-image{
+    border-radius:24px;
+  }
+
+}

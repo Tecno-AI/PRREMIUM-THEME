@@ -1,10 +1,19 @@
-.tsg-header{
-  position:sticky;
-  top:0;
-  z-index:999;
-  background:rgba(255,255,255,.85);
-  backdrop-filter:blur(18px);
-  border-bottom:1px solid rgba(0,0,0,.05);
+/* ================================
+   MAIN HEADER
+================================ */
+
+.tsg-header {
+  position: relative;
+  z-index: 100;
+
+  background: rgba(255,255,255,0.96);
+
+  backdrop-filter: blur(12px);
+
+  border-bottom: 1px solid rgba(15, 23, 42, 0.05);
+
+  box-shadow:
+    0 10px 30px rgba(15, 23, 42, 0.04);
 }
 
 .tsg-navbar{
@@ -118,4 +127,189 @@ body.tsg-dark .tsg-nav a.is-active{
   background:rgba(96,165,250,.16);
   color:#60A5FA;
   box-shadow:0 0 24px rgba(96,165,250,.16);
+}
+
+@media(max-width:768px){
+
+  .tsg-navbar{
+    height:72px;
+  }
+
+  .tsg-logo{
+    font-size:22px;
+  }
+
+  .tsg-header-actions{
+    gap:10px;
+  }
+
+  .tsg-icon-btn{
+    width:42px;
+    height:42px;
+    font-size:16px;
+  }
+
+  .tsg-cart-toggle{
+    position:relative;
+  }
+
+  .tsg-cart-count{
+    position:absolute;
+    top:-4px;
+    right:-4px;
+    min-width:18px;
+    height:18px;
+    border-radius:999px;
+    background:var(--color-primary);
+    color:white;
+    font-size:11px;
+    font-weight:700;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:0 5px;
+  }
+
+}
+
+/* ================================
+   TOPBAR PREMIUM
+================================ */
+
+.tsg-topbar {
+  background: #061426;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 13px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.tsg-topbar-inner {
+  height: 44px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+}
+
+.tsg-topbar-left,
+.tsg-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.tsg-topbar-center {
+  text-align: center;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.tsg-topbar-center strong {
+  display: inline-flex;
+  padding: 1px 6px;
+  border-radius: 4px;
+  margin-left: 4px;
+  background: var(--color-primary);
+  color: #021018;
+}
+
+.tsg-topbar-right {
+  justify-content: flex-end;
+}
+
+.tsg-topbar a {
+  color: rgba(255,255,255,0.82);
+  text-decoration: none;
+}
+
+.tsg-topbar a:hover {
+  color: var(--color-primary);
+}
+
+@media (max-width: 900px) {
+  .tsg-topbar {
+    display: none;
+  }
+}
+
+/* ================================
+   HEADER LAYOUT
+================================ */
+
+.tsg-header-inner {
+  min-height: 74px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 28px;
+}
+
+/* ================================
+   LOGO
+================================ */
+
+.tsg-logo {
+  font-size: 40px;
+
+  font-weight: 900;
+
+  letter-spacing: -0.05em;
+
+  color: #071c2d;
+
+  text-decoration: none;
+}
+
+/* ================================
+   NAVIGATION
+================================ */
+
+.tsg-nav {
+  display: flex;
+
+  align-items: center;
+
+  gap: 38px;
+}
+
+.tsg-nav a {
+  position: relative;
+
+  color: #071c2d;
+
+  font-size: 16px;
+
+  font-weight: 700;
+
+  text-decoration: none;
+
+  transition: 0.25s ease;
+}
+
+.tsg-nav a:hover {
+  color: var(--color-primary);
+}
+
+.tsg-nav a.active {
+  color: var(--color-primary);
+}
+
+.tsg-nav a.active::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  bottom: -10px;
+
+  width: 100%;
+  height: 3px;
+
+  border-radius: 999px;
+
+  background: var(--color-primary);
 }
