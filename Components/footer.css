@@ -227,4 +227,21 @@
     flex-direction: column;
     align-items: flex-start;
   }
+
+  .tsg-footer-logo {
+    font-size: 32px;
+  }
+
+  .tsg-footer-text {
+    margin-bottom: 24px;
+  }
+
+  .tsg-footer-socials {
+    margin-bottom: 8px;
+  }
+
+  .tsg-newsletter input,
+  .tsg-newsletter button {
+    width: 100%;
+  }
 }

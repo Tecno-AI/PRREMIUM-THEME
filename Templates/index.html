@@ -23,9 +23,9 @@
         </div>
 
         <div class="tsg-topbar-right">
-          <a href="#">Registrati</a>
+          <a href="account.html">Registrati</a>
           <span>/</span>
-          <a href="#">Accedi</a>
+          <a href="account.html">Accedi</a>
         </div>
       </div>
     </div>
@@ -33,13 +33,13 @@
     <header class="tsg-header">
       <div class="tsg-container">
         <div class="tsg-navbar">
-          <div class="tsg-logo">TSG</div>
+          <a href="index.html" class="tsg-logo">TSG</a>
 
           <nav class="tsg-nav">
-            <a href="#" class="is-active">Home</a>
+            <a href="index.html" class="is-active">Home</a>
 
             <div class="tsg-nav-item">
-              <a href="#">Categorie</a>
+              <a href="category.html">Categorie</a>
 
               <div class="tsg-mega-menu">
                 <div class="tsg-mega-grid">
@@ -83,9 +83,9 @@
               </div>
             </div>
 
-            <a href="#">Brand</a>
-            <a href="#">Offerte</a>
-            <a href="#">Contatti</a>
+            <a href="brands.html">Brand</a>
+            <a href="offers.html">Offerte</a>
+            <a href="#contatti">Contatti</a>
           </nav>
 
           <button class="tsg-mobile-toggle">☰</button>
@@ -103,7 +103,9 @@
 
             <button class="tsg-icon-btn tsg-theme-toggle">🌙</button>
 
-            <button class="tsg-icon-btn">👤</button>
+            <a href="account.html" class="tsg-icon-btn tsg-account-btn">
+              <span>👤</span>
+            </a>
 
             <button class="tsg-icon-btn tsg-cart-toggle">
               🛒
@@ -124,11 +126,11 @@
       </div>
 
       <div class="tsg-mobile-menu-content">
-        <a href="#">Home</a>
-        <a href="#">Categorie</a>
-        <a href="#">Brand</a>
-        <a href="#">Offerte</a>
-        <a href="#">Contatti</a>
+        <a href="index.html">Home</a>
+        <a href="category.html">Categorie</a>
+        <a href="brands.html">Brand</a>
+        <a href="offers.html">Offerte</a>
+        <a href="#contatti">Contatti</a>
       </div>
     </div>
 
@@ -149,13 +151,13 @@
             </p>
 
             <div class="tsg-hero-actions">
-              <button class="tsg-btn tsg-btn-primary">
+              <a href="category.html" class="tsg-btn tsg-btn-primary">
                 Scopri i Prodotti <span class="tsg-btn-arrow">→</span>
-              </button>
+              </a>
 
-              <button class="tsg-btn tsg-btn-secondary">
+              <a href="#contatti" class="tsg-btn tsg-btn-secondary">
                 Contattaci <span class="tsg-btn-arrow">→</span>
-              </button>
+              </a>
             </div>
 
             <div class="tsg-hero-trust">
@@ -194,8 +196,11 @@
           </div>
 
           <div class="tsg-hero-visual">
-            <img src="/Assets/images/hero-globe.png" alt="TSG Globe" class="tsg-hero-globe" />
-          </div>
+            <img
+              src="/Assets/images/hero-globe.png"
+              alt="Globo tecnologico TSG"
+              class="tsg-hero-globe"
+           />
         </div>
       </div>
     </section>
@@ -211,7 +216,7 @@
             <h2 class="tsg-section-title">Prodotti in Evidenza</h2>
           </div>
 
-          <a href="#" class="tsg-products-link">
+          <a href="category.html" class="tsg-products-link">
             Vedi tutti
             <span>→</span>
           </a>
@@ -222,11 +227,13 @@
             <div class="tsg-product-badge">-20%</div>
 
             <div class="tsg-product-image">
-              <img src="https://placehold.co/400x400" alt="" />
+              <img src="https://placehold.co/400x400" alt="Workstation Pro X" />
             </div>
 
             <div class="tsg-product-content">
-              <h3 class="tsg-product-title">Workstation Pro X</h3>
+              <h3 class="tsg-product-title">
+                <a href="product-page.html">Workstation Pro X</a>
+              </h3>
 
               <p class="tsg-product-description">
                 Performance avanzata per aziende e professionisti.
@@ -235,7 +242,9 @@
               <div class="tsg-product-bottom">
                 <div class="tsg-product-price">€1.299</div>
 
-                <button class="tsg-add-cart">+</button>
+                <button class="tsg-add-cart" type="button" aria-label="Aggiungi Workstation Pro X al carrello">
+                  +
+                </button>
               </div>
             </div>
           </article>
@@ -244,18 +253,30 @@
             <div class="tsg-product-badge">NEW</div>
 
             <div class="tsg-product-image">
-              <img src="https://placehold.co/400x400" alt="" />
+              <img 
+              src="https://placehold.co/400x400"
+              alt="Notebook Ultra Business"
+              />
             </div>
 
             <div class="tsg-product-content">
-              <h3 class="tsg-product-title">Notebook Ultra Business</h3>
+              <h3 class="tsg-product-title">
+                <a href="product-page.html">Notebook Ultra Business</a>
+              </h3>
 
               <p class="tsg-product-description">Design premium e massima produttività.</p>
 
               <div class="tsg-product-bottom">
                 <div class="tsg-product-price">€899</div>
 
-                <button class="tsg-add-cart">+</button>
+                <button 
+                class="tsg-add-cart"
+                type="button"
+                aria-label="Aggiungi Notebook Ultra Business al carrello"
+              >
+               +
+              
+            </button>
               </div>
             </div>
           </article>
@@ -264,18 +285,26 @@
             <div class="tsg-product-badge">TOP</div>
 
             <div class="tsg-product-image">
-              <img src="https://placehold.co/400x400" alt="" />
+              <img src="https://placehold.co/400x400" alt="Server Rack Enterprise" />
             </div>
 
             <div class="tsg-product-content">
-              <h3 class="tsg-product-title">Server Rack Enterprise</h3>
+              <h3 class="tsg-product-title">
+                 <a href="product-page.html">Server Rack Enterprise</a>
+              </h3>
 
               <p class="tsg-product-description">Soluzione enterprise ad alte prestazioni.</p>
 
               <div class="tsg-product-bottom">
                 <div class="tsg-product-price">€3.499</div>
 
-                <button class="tsg-add-cart">+</button>
+                <button
+                 class="tsg-add-cart"
+                 type="button"
+                 aria-label="Aggiungi Server Rack Enterprise al carrello"
+              >
+                +
+               </button>
               </div>
             </div>
           </article>
@@ -284,18 +313,26 @@
             <div class="tsg-product-badge">HOT</div>
 
             <div class="tsg-product-image">
-              <img src="https://placehold.co/400x400" alt="" />
+              <img src="https://placehold.co/400x400" alt="Networking Switch Pro" />
             </div>
 
             <div class="tsg-product-content">
-              <h3 class="tsg-product-title">Networking Switch Pro</h3>
-
+              <h3 class="tsg-product-title">
+                <a href="product-page.html">Networking Switch Pro</a>
+              </h3>
+              
               <p class="tsg-product-description">Rete stabile e performance professionali.</p>
 
               <div class="tsg-product-bottom">
                 <div class="tsg-product-price">€599</div>
 
-                <button class="tsg-add-cart">+</button>
+                <button
+                 class="tsg-add-cart"
+                 type="button"
+                 aria-label="Aggiungi Networking Switch Pro al carrello"
+              >
+               +
+               </button>
               </div>
             </div>
           </article>
@@ -312,7 +349,7 @@
             <h2 class="tsg-section-title">Esplora le Categorie</h2>
           </div>
 
-          <a href="#" class="tsg-products-link">
+          <a href="category.html" class="tsg-products-link">
             Tutte le categorie
             <span>→</span>
           </a>
@@ -323,7 +360,7 @@
             <div class="tsg-category-image">
               <img
                 src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200"
-                alt=""
+                alt="Workstation professionali"
               />
             </div>
 
@@ -332,7 +369,7 @@
             <div class="tsg-category-content">
               <h3 class="tsg-category-title">Workstation</h3>
               <p class="tsg-category-text">Soluzioni professionali ad alte prestazioni.</p>
-              <a href="#" class="tsg-category-link">Scopri</a>
+              <a href="category.html" class="tsg-category-link">Scopri</a>
             </div>
           </article>
 
@@ -340,7 +377,7 @@
             <div class="tsg-category-image">
               <img
                 src="https://images.unsplash.com/photo-1496171367470-9ed9a91ea931?q=80&w=1200"
-                alt=""
+                alt="Soluzioni networking professionali"
               />
             </div>
 
@@ -349,7 +386,7 @@
             <div class="tsg-category-content">
               <h3 class="tsg-category-title">Networking</h3>
               <p class="tsg-category-text">Infrastrutture di rete moderne e sicure.</p>
-              <a href="#" class="tsg-category-link">Scopri</a>
+              <a href="category.html" class="tsg-category-link">Scopri</a>
             </div>
           </article>
 
@@ -357,7 +394,7 @@
             <div class="tsg-category-image">
               <img
                 src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200"
-                alt=""
+                alt="Tecnologia enterprise"
               />
             </div>
 
@@ -366,7 +403,7 @@
             <div class="tsg-category-content">
               <h3 class="tsg-category-title">Enterprise</h3>
               <p class="tsg-category-text">Tecnologia enterprise per aziende moderne.</p>
-              <a href="#" class="tsg-category-link">Scopri</a>
+              <a href="category.html" class="tsg-category-link">Scopri</a>
             </div>
           </article>
         </div>
@@ -411,7 +448,7 @@
       </div>
     </section>
 
-    <footer class="tsg-footer tsg-fade">
+    <footer class="tsg-footer tsg-fade" id="contatti">
       <div class="tsg-container">
         <div class="tsg-footer-top">
           <div>
@@ -423,29 +460,29 @@
             </p>
 
             <div class="tsg-footer-socials">
-              <a href="#" class="tsg-footer-social">F</a>
-              <a href="#" class="tsg-footer-social">I</a>
-              <a href="#" class="tsg-footer-social">L</a>
+              <a href="https://facebook.com" class="tsg-footer-social">F</a>
+              <a href="https://instagram.com" class="tsg-footer-social">I</a>
+              <a href="https://linkedin.com" class="tsg-footer-social">L</a>
             </div>
           </div>
 
           <div>
             <h3 class="tsg-footer-title">Azienda</h3>
             <div class="tsg-footer-links">
-              <a href="#">Chi siamo</a>
-              <a href="#">Contatti</a>
-              <a href="#">Lavora con noi</a>
-              <a href="#">Supporto</a>
+              <a href="about.html">Chi siamo</a>
+              <a href="#contatti">Contatti</a>
+              <a href="careers.html">Lavora con noi</a>
+              <a href="support.html">Supporto</a>
             </div>
           </div>
 
           <div>
             <h3 class="tsg-footer-title">Servizi</h3>
             <div class="tsg-footer-links">
-              <a href="#">Networking</a>
-              <a href="#">Server</a>
-              <a href="#">Workstation</a>
-              <a href="#">Cloud</a>
+              <a href="category.html">Networking</a>
+              <a href="category.html">Server</a>
+              <a href="category.html">Workstation</a>
+              <a href="category.html">Cloud</a>
             </div>
           </div>
 
@@ -492,7 +529,7 @@
 
         <div class="tsg-search-results">
           <a href="product-page.html" class="tsg-search-result">
-            <img src="https://placehold.co/120x120" alt="" />
+            <img src="https://placehold.co/120x120" alt="Dell Precision X" />
             <div>
               <strong>Dell Precision X</strong>
               <span>Workstation professionale</span>
@@ -501,7 +538,7 @@
           </a>
 
           <a href="product-page.html" class="tsg-search-result">
-            <img src="https://placehold.co/120x120" alt="" />
+            <img src="https://placehold.co/120x120" alt="Networking Switch Pro" />
             <div>
               <strong>Networking Switch Pro</strong>
               <span>Switch enterprise</span>
@@ -510,7 +547,7 @@
           </a>
 
           <a href="product-page.html" class="tsg-search-result">
-            <img src="https://placehold.co/120x120" alt="" />
+            <img src="https://placehold.co/120x120" alt="HP ZBook Studio" />
             <div>
               <strong>HP ZBook Studio</strong>
               <span>Notebook business</span>
@@ -534,7 +571,7 @@
 
       <div class="tsg-minicart-body">
         <div class="tsg-minicart-item">
-          <img src="https://placehold.co/120x120" alt="" />
+          <img src="https://placehold.co/120x120" alt="Dell Precision X" />
 
           <div>
             <div class="tsg-minicart-title">Dell Precision X</div>

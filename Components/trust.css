@@ -179,4 +179,16 @@ body.tsg-dark .tsg-brand:hover {
   .tsg-brand-strip {
     grid-template-columns: 1fr;
   }
+  
+  .tsg-trust-card {
+    padding: 28px 24px;
+  }
+
+  .tsg-trust-icon {
+    margin-bottom: 18px;
+  }
+
+  .tsg-brand {
+    height: 86px;
+  }
 }
