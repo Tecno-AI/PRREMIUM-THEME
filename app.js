@@ -675,25 +675,67 @@ document.addEventListener("DOMContentLoaded", () => {
    CATEGORY FILTERS
 ======================================== */
 
-  const filterResetButton = document.querySelector(".tsg-filter-reset");
+  const mobileFiltersToggle = document.querySelector(".tsg-mobile-filters-toggle");
+
+  const filtersSidebar = document.querySelector(".tsg-filters");
+
+  if (mobileFiltersToggle && filtersSidebar) {
+    mobileFiltersToggle.addEventListener("click", () => {
+      const isOpen = filtersSidebar.classList.toggle("is-open");
+
+      mobileFiltersToggle.classList.toggle("is-active", isOpen);
+
+      mobileFiltersToggle.setAttribute("aria-expanded", isOpen);
+
+      mobileFiltersToggle.textContent = isOpen ? "Nascondi filtri" : "Mostra filtri";
+    });
+  }
+
+  const filterResetButtons = document.querySelectorAll(".tsg-filter-reset");
 
   const filterOptions = document.querySelectorAll(".tsg-filter-option");
+
+  const categoryEmpty = document.querySelector(".tsg-category-empty");
+
+  const categoryProducts = document.querySelector(".tsg-category-products");
 
   filterOptions.forEach((option) => {
     option.addEventListener("click", () => {
       option.classList.toggle("is-active");
+
+      if (window.innerWidth <= 768 && filtersSidebar && mobileFiltersToggle) {
+        filtersSidebar.classList.remove("is-open");
+
+        mobileFiltersToggle.classList.remove("is-active");
+
+        mobileFiltersToggle.setAttribute("aria-expanded", "false");
+
+        mobileFiltersToggle.textContent = "Mostra filtri";
+      }
     });
   });
 
-  if (filterResetButton) {
-    filterResetButton.addEventListener("click", () => {
+  filterResetButtons.forEach((button) => {
+    button.addEventListener("click", () => {
       filterOptions.forEach((option) => {
         option.classList.remove("is-active");
       });
 
+      if (categoryEmpty && categoryProducts) {
+        categoryEmpty.classList.remove("is-active");
+        categoryProducts.style.display = "";
+      }
+
+      if (filtersSidebar && mobileFiltersToggle) {
+        filtersSidebar.classList.remove("is-open");
+        mobileFiltersToggle.classList.remove("is-active");
+        mobileFiltersToggle.setAttribute("aria-expanded", "false");
+        mobileFiltersToggle.textContent = "Mostra filtri";
+      }
+
       createToast("warning", "Filtri resettati", "Tutti i filtri sono stati rimossi.");
     });
-  }
+  });
 
   /* ========================================
    LIVE SEARCH

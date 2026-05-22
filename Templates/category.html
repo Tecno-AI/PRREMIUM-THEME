@@ -31,7 +31,12 @@
             <div class="tsg-search-wrap">
               <span class="tsg-search-icon"> 🔍 </span>
 
-              <input type="text" class="tsg-search" placeholder="Cerca prodotti..." />
+              <input
+                type="text"
+                class="tsg-search"
+                placeholder="Cerca prodotti..."
+                aria-label="Cerca prodotti"
+              />
             </div>
 
             <button class="tsg-icon-btn tsg-theme-toggle">🌙</button>
@@ -154,12 +159,15 @@
             </div>
 
             <div class="tsg-category-toolbar">
+              <button class="tsg-mobile-filters-toggle" type="button" aria-expanded="false">
+                Mostra filtri
+              </button>
               <div class="tsg-category-count">24 prodotti trovati</div>
 
               <div class="tsg-view-toggle">
-                <button class="tsg-view-btn is-active">▦</button>
+                <button class="tsg-view-btn is-active" aria-label="Vista griglia">▦</button>
 
-                <button class="tsg-view-btn">☰</button>
+                <button class="tsg-view-btn" aria-label="Vista lista">☰</button>
               </div>
 
               <select class="tsg-sort">
@@ -171,6 +179,38 @@
 
                 <option>Ultimi arrivi</option>
               </select>
+            </div>
+
+            <div class="tsg-category-skeletons">
+              <div class="tsg-product-skeleton">
+                <div class="tsg-skeleton-image"></div>
+                <div class="tsg-skeleton-line is-wide"></div>
+                <div class="tsg-skeleton-line"></div>
+                <div class="tsg-skeleton-bottom">
+                  <div class="tsg-skeleton-price"></div>
+                  <div class="tsg-skeleton-button"></div>
+                </div>
+              </div>
+
+              <div class="tsg-product-skeleton">
+                <div class="tsg-skeleton-image"></div>
+                <div class="tsg-skeleton-line is-wide"></div>
+                <div class="tsg-skeleton-line"></div>
+                <div class="tsg-skeleton-bottom">
+                  <div class="tsg-skeleton-price"></div>
+                  <div class="tsg-skeleton-button"></div>
+                </div>
+              </div>
+
+              <div class="tsg-product-skeleton">
+                <div class="tsg-skeleton-image"></div>
+                <div class="tsg-skeleton-line is-wide"></div>
+                <div class="tsg-skeleton-line"></div>
+                <div class="tsg-skeleton-bottom">
+                  <div class="tsg-skeleton-price"></div>
+                  <div class="tsg-skeleton-button"></div>
+                </div>
+              </div>
             </div>
 
             <div class="tsg-grid tsg-grid-3 tsg-category-products">
@@ -266,6 +306,16 @@
               </article>
             </div>
 
+            <div class="tsg-category-empty">
+              <div class="tsg-category-empty-icon">🔍</div>
+
+              <h3>Nessun prodotto trovato</h3>
+
+              <p>Modifica i filtri o prova una ricerca diversa.</p>
+
+              <button class="tsg-filter-reset" type="button">Reset filtri</button>
+            </div>
+
             <div class="tsg-pagination">
               <button class="tsg-page-btn is-active">1</button>
 
@@ -321,7 +371,7 @@
             <p class="tsg-footer-text">Ricevi aggiornamenti e offerte esclusive.</p>
 
             <form class="tsg-newsletter">
-              <input type="email" placeholder="La tua email" />
+              <input type="email" placeholder="La tua email" aria-label="Inserisci la tua email" />
               <button>Iscriviti</button>
             </form>
           </div>
